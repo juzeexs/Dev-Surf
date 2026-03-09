@@ -1796,7 +1796,7 @@ body.menu-active {
 .brands-header .section-title {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #1e293b;
+    color: #000000;
     margin-bottom: 12px;
     font-family: 'Bebas Neue', cursive;
     letter-spacing: 2px;
@@ -1804,7 +1804,7 @@ body.menu-active {
 
 .brands-header .section-subtitle {
     font-size: 1rem;
-    color: #64748b;
+    color: #000000;
     max-width: 700px;
     margin: 0 auto;
     line-height: 1.6;
@@ -1893,7 +1893,7 @@ body.menu-active {
 .partnership-benefits h3 {
     font-size: 1.8rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #000000;
     text-align: center;
     margin-bottom: 35px;
     font-family: 'Bebas Neue', cursive;
@@ -2267,4 +2267,53 @@ color: #000000;
 
 .submit {
     color: black;
+}
+
+.banner-container {
+  /* Ajuste o max-width para bater com o dos seus produtos (ex: 1200px ou 1280px) */
+  max-width: 1240px; 
+  margin: 40px auto;    /* Centraliza o bloco e dá espaço vertical */
+  padding: 0 15px;      /* Padding lateral padrão de vitrines */
+  box-sizing: border-box;
+}
+
+.banner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;  /* Mantém o alinhamento vertical pelo centro */
+  gap: 20px;            /* Espaçamento entre colunas igual ao dos produtos */
+}
+
+.banner-grid img {
+  width: 100%;
+  height: 400px;        /* Altura base das imagens laterais */
+  object-fit: cover;
+  border-radius: 8px;   /* Arredondamento suave típico de e-commerce */
+  background-color: #f4f4f4;
+  
+  /* Sombra suave corrigida */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  
+  transition: all 0.3s ease;
+}
+
+/* DESTAQUE DA IMAGEM CENTRAL */
+.banner-grid img:nth-child(2) {
+  height: 480px;        /* Fisicamente maior que as laterais */
+  transform: scale(1.02); /* Leve aumento para não "quebrar" a margem do container */
+  z-index: 2;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsividade: No mobile, elas ficam do mesmo tamanho para facilitar a navegação */
+@media (max-width: 768px) {
+  .banner-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .banner-grid img, 
+  .banner-grid img:nth-child(2) {
+    height: 350px;
+    transform: scale(1);
+  }
 }
